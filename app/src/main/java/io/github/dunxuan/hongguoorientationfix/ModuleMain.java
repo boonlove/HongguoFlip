@@ -8,6 +8,7 @@ import android.view.OrientationEventListener;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -38,7 +39,10 @@ import io.github.libxposed.api.XposedModule;
 public class ModuleMain extends XposedModule {
     static final String TAG = "HongguoFlip";
 
-    private static final String TARGET = "com.phoenix.read";
+    private static final String[] TARGET = {
+            "com.phoenix.read",            // 红果免费短剧
+            "com.phoenix.read.oversea.gp"  // 红果短剧（红果免费短剧国际版）
+    };
     private static final String SDK_OPERATOR =
             "com.ss.android.videoshop.fullscreen.FullScreenOperator";
     private static final String LAND_ACTIVITY =
@@ -76,7 +80,7 @@ public class ModuleMain extends XposedModule {
 
     @Override
     public void onPackageLoaded(PackageLoadedParam param) {
-        if (!param.isFirstPackage() || !TARGET.equals(param.getPackageName())) {
+        if (!param.isFirstPackage() || !Arrays.asList(TARGET).contains(param.getPackageName())) {
             return;
         }
         say("onPackageLoaded pkg=" + param.getPackageName());
@@ -88,7 +92,7 @@ public class ModuleMain extends XposedModule {
     @Override
     public void onPackageReady(PackageReadyParam param) {
         // 兜底：个别实现/系统版本只保证 onPackageReady，或上述安装失败时重试
-        if (!param.isFirstPackage() || !TARGET.equals(param.getPackageName())) {
+        if (!param.isFirstPackage() || !Arrays.asList(TARGET).contains(param.getPackageName())) {
             return;
         }
         ClassLoader cl = param.getClassLoader();
