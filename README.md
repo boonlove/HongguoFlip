@@ -1,11 +1,19 @@
 # 红果要翻转 · HONGGUO Flip
 
-LSPosed 模块，让**红果免费短剧**（`com.phoenix.read`）横屏播放时随设备方向**自由左右翻转**——
+LSPosed 模块，让**红果免费短剧**（`com.phoenix.read`）、**红果短剧**（com.phoenix.read.oversea.gp）横屏播放时随设备方向**自由左右翻转**——
 即使系统"自动旋转"处于锁定状态也能翻。
 
+<div align="center">
+
+  [![Android CI status](https://github.com/boonlove/HongguoFlip/actions/workflows/android.yml/badge.svg)](https://github.com/boonlove/HongguoFlip/actions)
+  [![Downloads](https://img.shields.io/github/downloads/boonlove/HongguoFlip/total.svg)](https://github.com/boonlove/HongguoFlip/releases)
+  [![Latest Release Downloads](https://img.shields.io/github/downloads/boonlove/HongguoFlip/latest/total.svg)](https://github.com/boonlove/HongguoFlip/releases/latest)
+
+</div>
+
 - **包名**：`io.github.dunxuan.hongguoorientationfix`
-- **版本**：1.0.0（versionCode 1）
-- **Scope**：`com.phoenix.read`（staticScope）
+- **版本**：1.0.1（versionCode 7）
+- **Scope**：`com.phoenix.read`、`com.phoenix.read.oversea.gp`（staticScope）
 - **API**：libxposed 101 / 102（基于 [libxposed/example](https://github.com/libxposed/example) 模板）
 - **诊断日志 tag**：`HongguoFlip`
 
@@ -41,12 +49,23 @@ sensorLandscape"的方案在此状态下全部无效。
 
 ## 构建
 
-```powershell
-./gradlew assembleRelease
-# 产物：app/build/outputs/apk/release/app-release.apk
+1. 配置签名密钥
+
+签名密钥路径 `keystore/HongguoFlip.keystore`，项目根目录新建 `keystore.properties`，配置格式如下：
+
+```
+storeFile=keystore/HongguoFlip.keystore
+keyAlias=Alias
+keyPassword=Key Password
+storePassword=Keystore Password
 ```
 
-版本号在 `app/build.gradle.kts`（`versionCode` / `versionName`）。
+2. 构建
+
+```powershell
+./gradlew assembleRelease
+# 产物：app/build/outputs/apk/release/HongguoFlip_*-release.apk
+```
 
 ## 安装与验证
 
@@ -74,8 +93,10 @@ listener: device top-left -> LANDSCAPE(0) cur=...             ← 转回向左
 - 不需要打开系统"自动旋转"（本模块意义所在）。
 - 日志完全空白 → 模块未加载：检查 LSPosed 版本（≥API 101）、模块启用、作用域、强停应用。
 
-## 发布
+## 鸣谢
 
-- 模块仓库：https://github.com/Xposed-Modules-Repo/io.github.dunxuan.hongguoorientationfix
-- 源码仓库：https://github.com/dunxuan/io.github.dunxuan.hongguoorientationfix
+- [dunxuan/io.github.dunxuan.hongguoorientationfix](https://github.com/dunxuan/io.github.dunxuan.hongguoorientationfix) 上游
+
+## 开源协议
+
 - License：Apache-2.0（沿用 libxposed/example 模板许可）
