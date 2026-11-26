@@ -4,4 +4,10 @@
 /.idea
 /captures
 /local.properties
+/gradle/gradle-daemon-jvm.properties
 build
+
+# ─── Secrets / Keys ──────────────────────────────────────
+*.jks
+*.keystore
+keystore.properties
