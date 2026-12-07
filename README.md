@@ -95,9 +95,29 @@ storePassword=Keystore Password
 # 产物：app/build/outputs/apk/release/HongguoFlip_*-release.apk
 ```
 
-版本号在 `app/build.gradle.kts`（`versionCode` / `versionName`）。
+版本号在 `build.gradle.kts`（`androidVersionCode` / `androidVersionName`）。
 `minifyEnabled=true`，R8 会混淆类名并把 `META-INF/xposed/java_init.list` 一起改写
 （靠 `-adaptresourcefilecontents`），所以**验证功能要在 dex 里搜日志文案，不要搜类名**。
+
+### 签名
+
+发布版用固定密钥签名（`keystore/HongguoFlip.keystore`，已 `.gitignore` 排除）：
+
+```
+Signer #1 certificate DN: CN=HongguoFlip, OU=HongguoFlip, O=HongguoFlip, C=CN
+Signer #1 certificate SHA-256 digest: CF:A3:DB:37:1A:B4:22:30:3F:CC:00:33:B0:EA:4D:2B:1C:8E:3E:57:4A:0C:2B:7E:9E:64:70:C2:4C:06:42:A4
+```
+
+核对下载到的 APK 是否为官方产物：
+
+```powershell
+apksigner verify --print-certs <下载的 apk>
+```
+
+沿用的是 `libxposed/example` 模板默认的 `signingConfigs["debug"]`——原先是机器级
+`~/.android/debug.keystore`，换机或重装 SDK 会重新生成、导致签名漂移（已装用户无法覆盖升级）。
+现把同一把密钥复制进工程并显式配置，签名不变且可复现。证书有效期至 **2056-09-19**。
+keystore 缺失时构建回退到 AGP 默认 debug 配置（签名会变，仅供本地验证）。
 
 ## 安装与验证
 
