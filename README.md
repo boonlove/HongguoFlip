@@ -104,8 +104,13 @@ storePassword=Keystore Password
 发布版用固定密钥签名（`keystore/HongguoFlip.keystore`，已 `.gitignore` 排除）：
 
 ```
+# 本分支签名
 Signer #1 certificate DN: CN=HongguoFlip, OU=HongguoFlip, O=HongguoFlip, C=CN
 Signer #1 certificate SHA-256 digest: CF:A3:DB:37:1A:B4:22:30:3F:CC:00:33:B0:EA:4D:2B:1C:8E:3E:57:4A:0C:2B:7E:9E:64:70:C2:4C:06:42:A4
+
+# 上游签名
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 4e35212b3b5f85b87c56c520199b7776f753efce75ff248a14280d4559990263
 ```
 
 核对下载到的 APK 是否为官方产物：
@@ -114,16 +119,11 @@ Signer #1 certificate SHA-256 digest: CF:A3:DB:37:1A:B4:22:30:3F:CC:00:33:B0:EA:
 apksigner verify --print-certs <下载的 apk>
 ```
 
-沿用的是 `libxposed/example` 模板默认的 `signingConfigs["debug"]`——原先是机器级
-`~/.android/debug.keystore`，换机或重装 SDK 会重新生成、导致签名漂移（已装用户无法覆盖升级）。
-现把同一把密钥复制进工程并显式配置，签名不变且可复现。证书有效期至 **2056-09-19**。
-keystore 缺失时构建回退到 AGP 默认 debug 配置（签名会变，仅供本地验证）。
-
 ## 安装与验证
 
 > 模块**无界面**：没有启动 Activity、没有桌面图标，安装后仅在 LSPosed 模块列表中显示。
 
-1. 安装 APK → LSPosed 启用「红果要翻转」（作用域默认已含红果）
+1. 安装 APK → LSPosed 启用「红果要翻转」（作用域默认已含红果与红果国际版）
 2. 强行停止红果免费短剧（或重启手机）
 3. 进入短剧横屏全屏，左右转动设备验证翻转
 
@@ -153,7 +153,7 @@ setRequestedOrientation(6) from ...
 | 1.2.0 ~ 1.5.1 | 系统优先 + 复用 SDK 传感器 | 能翻，绕远路 |
 | 1.6.0-sysonly | 只设 `6`、零注入 | ✅ 锁定态能翻 |
 | 1.6.1-manifest11 | 保持 manifest `11` | ❌ 不翻（确认 11 是元凶） |
-| **2.0.0** | **`11` → `6` 归一，283 行** | **当前版** |
+| **2.0.0** | **`11` → `6` 归一，287 行** | **当前版** |
 
 ## 鸣谢
 
@@ -161,6 +161,6 @@ setRequestedOrientation(6) from ...
 
 ## 开源协议
 
-- License：Apache-2.0（沿用 libxposed/example 模板许可）
+License：Apache-2.0（沿用 libxposed/example 模板许可）
 
 红果 APK 版权归北京笔墨留香科技有限公司 / 抖音集团，样本仅用于个人设备上的兼容性分析。
